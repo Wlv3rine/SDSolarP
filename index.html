@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Santo Domingo SolarP</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Leaflet: biblioteca para mapas -->
+    <link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+</head>
+
+<body>
+
+<header class="header">
+    <nav class="navbar">
+        <a href="#" class="logo">🌱 Santo Domingo <span>SolarP</span></a>
+
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#recursos">Recursos</a>
+            <a href="#reciclaje">Reciclaje</a>
+            <a href="#transporte">Transporte</a>
+            <a href="#gobierno">Datos públicos</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <!-- PORTADA -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <span class="tag">CIUDAD SOSTENIBLE</span>
+
+            <h1>Un Distrito Nacional más verde y sostenible</h1>
+
+            <p>
+                Descubre los recursos naturales, centros de reciclaje
+                y alternativas de transporte eléctrico de Santo Domingo.
+            </p>
+
+            <a href="#recursos" class="btn">
+                Explorar recursos
+            </a>
+        </div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section class="section" id="recursos">
+        <div class="section-title">
+            <span>CONOCE TU CIUDAD</span>
+            <h2>Recursos del Distrito Nacional</h2>
+            <p>Conoce los espacios y recursos que debemos proteger.</p>
+        </div>
+
+        <div class="cards">
+
+            <article class="card">
+                <div class="card-icon">🌳</div>
+                <h3>Áreas verdes</h3>
+                <p>
+                    Parques, jardines y espacios naturales
+                    que contribuyen a la calidad ambiental.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">💧</div>
+                <h3>Recursos hídricos</h3>
+                <p>
+                    Protección de ríos, costas y recursos
+                    de agua de nuestro entorno.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">☀️</div>
+                <h3>Energía renovable</h3>
+                <p>
+                    Promoción de energía solar y tecnologías
+                    de aprovechamiento energético.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">♻️</div>
+                <h3>Gestión de residuos</h3>
+                <p>
+                    Separación, aprovechamiento y reciclaje
+                    de materiales reutilizables.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- MAPA DE RECICLAJE -->
+    <section class="section section-light" id="reciclaje">
+
+        <div class="section-title">
+            <span>ECONOMÍA CIRCULAR</span>
+            <h2>Centros de acopio y reciclaje</h2>
+            <p>
+                Explora el mapa y conoce los puntos de reciclaje
+                registrados en nuestra plataforma.
+            </p>
+        </div>
+
+        <div class="map-controls">
+            <button class="filter active" data-type="todos">
+                Todos
+            </button>
+
+            <button class="filter" data-type="reciclaje">
+                ♻️ Reciclaje
+            </button>
+
+            <button class="filter" data-type="parque">
+                🌳 Parques
+            </button>
+
+            <button class="filter" data-type="transporte">
+                🚇 Transporte
+            </button>
+        </div>
+
+        <div id="map"></div>
+
+        <p class="notice">
+            Nota: los puntos iniciales son ilustrativos.
+            Deben sustituirse por ubicaciones verificadas antes
+            de utilizarse como directorio oficial.
+        </p>
+
+    </section>
+
+    <!-- TRANSPORTE -->
+    <section class="section" id="transporte">
+
+        <div class="section-title">
+            <span>MOVILIDAD SOSTENIBLE</span>
+            <h2>Transporte eléctrico</h2>
+            <p>
+                Alternativas de movilidad que ayudan a construir
+                una ciudad más conectada.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <article class="card transport-card">
+                <div class="card-icon">🚇</div>
+                <h3>Metro de Santo Domingo</h3>
+                <p>
+                    Sistema de transporte ferroviario eléctrico.
+                </p>
+                <a href="https://www.opret.gob.do/"
+                   target="_blank">Visitar OPRET →</a>
+            </article>
+
+            <article class="card transport-card">
+                <div class="card-icon">🚠</div>
+                <h3>Teleférico</h3>
+                <p>
+                    Sistema de transporte eléctrico por cable.
+                </p>
+                <a href="https://www.opret.gob.do/"
+                   target="_blank">Consultar información →</a>
+            </article>
+
+            <article class="card transport-card">
+                <div class="card-icon">🔋</div>
+                <h3>Vehículos eléctricos</h3>
+                <p>
+                    Promoción de vehículos de bajas emisiones
+                    y estaciones de carga.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- API GUBERNAMENTAL -->
+    <section class="section government" id="gobierno">
+
+        <div class="section-title">
+            <span>INFORMACIÓN PÚBLICA</span>
+            <h2>Datos del Gobierno dominicano</h2>
+            <p>
+                Consulta servicios públicos disponibles a través
+                de la API del Ministerio de Administración Pública.
+            </p>
+        </div>
+
+        <div class="api-panel">
+
+            <div class="api-icon">🏛️</div>
+
+            <h3>API del Ministerio de Administración Pública</h3>
+
+            <p>
+                Conectamos nuestra página con los datos abiertos
+                del Gobierno dominicano para consultar información
+                de servicios públicos.
+            </p>
+
+            <button id="consultarAPI" class="btn">
+                Consultar API gubernamental
+            </button>
+
+            <div id="apiEstado" class="api-status">
+                Presiona el botón para consultar los datos.
+            </div>
+
+            <div id="apiResultados" class="api-results"></div>
+
+            <a href="https://map.gob.do/api/datos_abiertos"
+               target="_blank" class="source-link">
+                Ver portal del MAP →
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <h2>🌱 Santo Domingo SolarP</h2>
+    <p>
+        Por un Distrito Nacional más limpio, verde y sostenible.
+    </p>
+    <p>República Dominicana · 2026</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
